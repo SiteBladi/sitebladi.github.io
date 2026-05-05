@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qahwa — قهوة فاخرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--brown:#1C0A00;--brown2:#2E1503;--gold:#C9A84C;--gold2:#E8C96B;--cream:#FFF8F0;--text:#F5E6D3;}
+body{font-family:'Tajawal',sans-serif;background:var(--brown);color:var(--text);overflow-x:hidden;}
+nav{position:sticky;top:0;z-index:100;background:rgba(28,10,0,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.2);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:2px;}
+.logo span{color:var(--cream);font-size:13px;display:block;font-weight:300;letter-spacing:4px;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{color:var(--text);text-decoration:none;font-size:14px;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.btn-gold{background:var(--gold);color:var(--brown);padding:10px 24px;border:none;border-radius:40px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.3s;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
+.hero{min-height:90vh;background:linear-gradient(135deg,#1C0A00 0%,#3D1A00 50%,#1C0A00 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:60px 32px;}
+.hero-bg{position:absolute;inset:0;opacity:0.15;background:radial-gradient(ellipse at center,#C9A84C 0%,transparent 70%);}
+.circle{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.1);animation:pulse-circle 4s ease-in-out infinite;}
+.c1{width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.c2{width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1s;}
+.c3{width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s;}
+@keyframes pulse-circle{0%,100%{opacity:0.1;transform:translate(-50%,-50%) scale(1);}50%{opacity:0.3;transform:translate(-50%,-50%) scale(1.05);}}
+.steam{display:flex;gap:8px;justify-content:center;margin-bottom:24px;}
+.steam-line{width:2px;height:40px;background:linear-gradient(to top,var(--gold),transparent);border-radius:2px;animation:steam-rise 2s ease-in-out infinite;}
+.steam-line:nth-child(2){animation-delay:0.3s;height:55px;}
+.steam-line:nth-child(3){animation-delay:0.6s;height:35px;}
+@keyframes steam-rise{0%,100%{transform:translateY(0) scaleX(1);opacity:0.8;}50%{transform:translateY(-10px) scaleX(1.3);opacity:0.3;}}
+.hero-tag{font-size:12px;letter-spacing:6px;color:var(--gold);margin-bottom:16px;animation:fade-up 1s 0.3s both;}
+.hero h1{font-size:clamp(32px,6vw,64px);font-weight:900;line-height:1.2;color:var(--cream);margin-bottom:16px;animation:fade-up 1s 0.6s both;}
+.hero h1 span{color:var(--gold);}
+.hero p{font-size:16px;color:rgba(245,230,211,0.7);margin-bottom:40px;animation:fade-up 1s 0.9s both;}
+.hero .btn-gold{animation:fade-up 1s 1.2s both;padding:14px 36px;font-size:15px;}
+@keyframes fade-up{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.section{padding:80px 32px;}
+.section-tag{font-size:11px;letter-spacing:6px;color:var(--gold);text-align:center;margin-bottom:12px;}
+.section-title{font-size:clamp(24px,4vw,40px);font-weight:700;text-align:center;color:var(--cream);margin-bottom:8px;}
+.section-sub{font-size:14px;color:rgba(245,230,211,0.6);text-align:center;margin-bottom:16px;}
+.gold-line{width:60px;height:2px;background:var(--gold);margin:0 auto 48px;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:900px;margin:0 auto;}
+.product-card{background:var(--brown2);border:1px solid rgba(201,168,76,0.2);border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.4s;}
+.product-card:hover{transform:translateY(-8px);border-color:rgba(201,168,76,0.6);box-shadow:0 20px 60px rgba(201,168,76,0.1);}
+.product-img{height:200px;display:flex;align-items:center;justify-content:center;position:relative;font-size:64px;}
+.ps{width:2px;height:20px;background:linear-gradient(to top,rgba(201,168,76,0.6),transparent);border-radius:2px;animation:steam-rise 2s ease-in-out infinite;display:inline-block;margin:0 3px;}
+.product-body{padding:20px;}
+.product-origin{font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:6px;}
+.product-name{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:12px;}
+.roast-label{font-size:11px;color:rgba(245,230,211,0.5);margin-bottom:6px;}
+.roast-bar{height:4px;background:rgba(201,168,76,0.15);border-radius:4px;overflow:hidden;margin-bottom:16px;}
+.roast-fill{height:100%;border-radius:4px;background:linear-gradient(to left,var(--gold),var(--gold2));}
+.product-footer{display:flex;justify-content:space-between;align-items:center;}
+.price{font-size:20px;font-weight:700;color:var(--gold);}
+.price span{font-size:12px;font-weight:400;color:rgba(245,230,211,0.5);}
+.add-btn{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:8px 16px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.3s;}
+.add-btn:hover{background:var(--gold);color:var(--brown);}
+.story-section{background:var(--brown2);border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto;}
+.story-img{height:350px;background:linear-gradient(135deg,#3D1A00,#1C0A00);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:100px;border:1px solid rgba(201,168,76,0.2);}
+.story-text h2{font-size:clamp(20px,3vw,32px);font-weight:700;color:var(--cream);margin-bottom:16px;line-height:1.4;}
+.story-text h2 span{color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:2px;}
+.story-text p{font-size:14px;color:rgba(245,230,211,0.65);line-height:2;margin-bottom:24px;}
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat-box{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.15);border-radius:12px;padding:16px;text-align:center;}
+.stat-num{font-size:28px;font-weight:700;color:var(--gold);}
+.stat-lbl{font-size:12px;color:rgba(245,230,211,0.5);margin-top:4px;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:800px;margin:0 auto;}
+.step-card{text-align:center;padding:32px 20px;background:var(--brown2);border:1px solid rgba(201,168,76,0.1);border-radius:16px;transition:all 0.3s;position:relative;}
+.step-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px);}
+.step-num{position:absolute;top:-12px;right:50%;transform:translateX(50%);background:var(--gold);color:var(--brown);width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.step-icon{font-size:40px;margin-bottom:16px;display:block;}
+.step-title{font-size:16px;font-weight:700;color:var(--cream);margin-bottom:8px;}
+.step-desc{font-size:13px;color:rgba(245,230,211,0.55);line-height:1.7;}
+.reviews-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+.review-card{background:var(--brown2);border:1px solid rgba(201,168,76,0.15);border-radius:16px;padding:24px;}
+.stars{color:var(--gold);font-size:14px;margin-bottom:12px;letter-spacing:2px;}
+.review-text{font-size:13px;color:rgba(245,230,211,0.7);line-height:1.9;margin-bottom:16px;}
+.reviewer{display:flex;align-items:center;gap:10px;}
+.reviewer-avatar{width:36px;height:36px;border-radius:50%;background:rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--gold);}
+.reviewer-name{font-size:13px;font-weight:500;color:var(--cream);}
+.reviewer-city{font-size:11px;color:rgba(245,230,211,0.4);}
+footer{background:#0F0500;border-top:1px solid rgba(201,168,76,0.15);padding:40px 32px;text-align:center;}
+.footer-logo{font-size:28px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.footer-sub{font-size:12px;letter-spacing:4px;color:rgba(245,230,211,0.4);margin-bottom:24px;}
+.footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:24px;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:rgba(245,230,211,0.5);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:12px;color:rgba(245,230,211,0.25);}
+.whatsapp-btn{position:fixed;bottom:24px;left:24px;background:#25D366;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:wa-pulse 2s ease-in-out infinite;z-index:200;text-decoration:none;}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}50%{box-shadow:0 4px 40px rgba(37,211,102,0.7);}}
+@media(max-width:600px){.story-grid{grid-template-columns:1fr;}.steps-grid{grid-template-columns:1fr;}.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">☕ QAHWA <span>قهوة فاخرة</span></div>
+  <ul class="nav-links">
+    <li><a href="#">المنتجات</a></li>
+    <li><a href="#">قصتنا</a></li>
+    <li><a href="#">المتجر</a></li>
+    <li><a href="#">تواصل</a></li>
+  </ul>
+  <button class="btn-gold">اطلب الآن</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="steam">
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+    </div>
+    <div class="hero-tag">PREMIUM MOROCCAN COFFEE</div>
+    <h1>القهوة <span>فن</span>،<br>والفن حياة</h1>
+    <p>من أجود مزارع العالم إلى فنجانك — تجربة لا تُنسى</p>
+    <button class="btn-gold">اكتشف قهوتنا ←</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag">NOTRE SÉLECTION</div>
+  <div class="section-title">قهوة من كل أرجاء العالم</div>
+  <div class="section-sub">محمصة بعناية فائقة لأفضل تجربة</div>
+  <div class="gold-line"></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#3D1A00,#6B2D00);">
+        <div style="position:absolute;top:20px;display:flex;gap:6px;">
+          <div class="ps"></div><div class="ps" style="animation-delay:0.4s;height:28px;"></div><div class="ps" style="animation-delay:0.8s;"></div>
+        </div>
+        ☕
+      </div>
+      <div class="product-body">
+        <div class="product-origin">ÉTHIOPIE · يدي اللقاط</div>
+        <div class="product-name">قهوة إثيوبية يركيتشافي</div>
+        <div class="roast-label">درجة التحميص</div>
+        <div class="roast-bar"><div class="roast-fill" style="width:45%;"></div></div>
+        <div class="product-footer">
+          <div class="price">89 <span>درهم / 250g</span></div>
+          <button class="add-btn">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1A3D00,#2D6B00);">
+        <div style="position:absolute;top:20px;display:flex;gap:6px;">
+          <div class="ps"></div><div class="ps" style="animation-delay:0.3s;height:30px;"></div><div class="ps" style="animation-delay:0.7s;"></div>
+        </div>
+        ☕
+      </div>
+      <div class="product-body">
+        <div class="product-origin">COLOMBIE · مزرعة هويلا</div>
+        <div class="product-name">قهوة كولومبية فاخرة</div>
+        <div class="roast-label">درجة التحميص</div>
+        <div class="roast-bar"><div class="roast-fill" style="width:70%;"></div></div>
+        <div class="product-footer">
+          <div class="price">95 <span>درهم / 250g</span></div>
+          <button class="add-btn">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#3D1A00,#1C0A00);">
+        <div style="position:absolute;top:20px;display:flex;gap:6px;">
+          <div class="ps"></div><div class="ps" style="animation-delay:0.5s;height:32px;"></div><div class="ps" style="animation-delay:1s;"></div>
+        </div>
+        ☕
+      </div>
+      <div class="product-body">
+        <div class="product-origin">YÉMEN · البن اليمني الأصيل</div>
+        <div class="product-name">قهوة يمنية حرازية</div>
+        <div class="roast-label">درجة التحميص</div>
+        <div class="roast-bar"><div class="roast-fill" style="width:85%;"></div></div>
+        <div class="product-footer">
+          <div class="price">120 <span>درهم / 250g</span></div>
+          <button class="add-btn">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section story-section">
+  <div class="story-grid">
+    <div class="story-img">🌿</div>
+    <div class="story-text">
+      <div class="section-tag" style="text-align:right;">NOTRE HISTOIRE</div>
+      <h2>من <span>المزرعة</span><br>إلى فنجانك</h2>
+      <p>نختار كل حبة بعناية من أفضل مزارع العالم. نحمصها بأيدي خبراء متخصصين، ونوصلها إليك طازجة لتستمتع بأفضل تجربة قهوة في حياتك.</p>
+      <div class="story-stats">
+        <div class="stat-box"><div class="stat-num">+15</div><div class="stat-lbl">دولة مصدر</div></div>
+        <div class="stat-box"><div class="stat-num">+2K</div><div class="stat-lbl">عميل سعيد</div></div>
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">طبيعي وأصيل</div></div>
+        <div class="stat-box"><div class="stat-num">48h</div><div class="stat-lbl">توصيل سريع</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag">COMMENT ÇA MARCHE</div>
+  <div class="section-title">ثلاث خطوات بسيطة</div>
+  <div class="gold-line"></div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <span class="step-icon">🔍</span>
+      <div class="step-title">الاختيار</div>
+      <div class="step-desc">اختر قهوتك المفضلة من مجموعتنا المتنوعة من أجود أنواع البن العالمي</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <span class="step-icon">🔥</span>
+      <div class="step-title">التحميص</div>
+      <div class="step-desc">نحمص طلبك طازجاً عند استلامه بدرجة التحميص التي تفضلها</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <span class="step-icon">📦</span>
+      <div class="step-title">التوصيل</div>
+      <div class="step-desc">نوصلها إليك في 48 ساعة في تغليف فاخر يحافظ على الطازجية</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--brown2);border-top:1px solid rgba(201,168,76,0.1);">
+  <div class="section-tag">AVIS CLIENTS</div>
+  <div class="section-title">ماذا قال عملاؤنا</div>
+  <div class="gold-line"></div>
+  <div class="reviews-track">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">أفضل قهوة جربتها في حياتي. الرائحة والطعم لا يوصفان. أصبحت زبوناً دائماً بدون شك</div>
+      <div class="reviewer"><div class="reviewer-avatar">ف</div><div><div class="reviewer-name">فاطمة الزهراء</div><div class="reviewer-city">مراكش</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">التوصيل سريع والتغليف فاخر جداً. القهوة اليمنية رهيبة — أنصح بها بشدة لكل عشاق القهوة</div>
+      <div class="reviewer"><div class="reviewer-avatar">م</div><div><div class="reviewer-name">محمد أمين</div><div class="reviewer-city">الدار البيضاء</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">جربت الإثيوبية والكولومبية — الاثنتين ممتازتين. خدمة العملاء محترمة وسريعة في الرد</div>
+      <div class="reviewer"><div class="reviewer-avatar">ي</div><div><div class="reviewer-name">يوسف البكري</div><div class="reviewer-city">أكادير</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">☕ QAHWA</div>
+  <div class="footer-sub">قهوة · فن · حياة</div>
+  <div class="footer-links">
+    <a href="#">المنتجات</a>
+    <a href="#">قصتنا</a>
+    <a href="#">المتجر</a>
+    <a href="#">تواصل معنا</a>
+  </div>
+  <div class="footer-copy">© 2025 Qahwa — Made with ☕ by SiteBladi 🇲🇦</div>
+</footer>
+
+<a class="whatsapp-btn" href="https://wa.me/212600000000" target="_blank">💬</a>
+
+</body>
+</html>
